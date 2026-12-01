@@ -18,6 +18,8 @@ on:
       - .vale.ini
       - .ltex.json
       - styles/**
+      - .github/vale/**
+      - scripts/vale.sh
       - scripts/lint-*.sh
       - scripts/test-lint-*.sh
       - .github/workflows/prose.yml
@@ -27,6 +29,8 @@ on:
       - .vale.ini
       - .ltex.json
       - styles/**
+      - .github/vale/**
+      - scripts/vale.sh
       - scripts/lint-*.sh
       - scripts/test-lint-*.sh
       - .github/workflows/prose.yml
@@ -39,13 +43,8 @@ concurrency:
   group: prose-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  # Pinned like everything else. Vale's style packages are versioned separately
-  # and fetched by `vale sync`.
-  VALE_VERSION: 3.17.1
-  # ltex-ls-plus is pinned inside scripts/lint-mechanics.sh instead, so the hook
-  # and this workflow cannot install different versions of it.
-
+# ltex-ls-plus is pinned inside scripts/lint-mechanics.sh instead, so the hook
+# and this workflow cannot install different versions of it.
 jobs:
   # Grammar, spelling, the phonetic article. These have a right answer, so this
   # one fails the build.
@@ -69,16 +68,6 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      # From the release tarball rather than `go install`: form-handler builds
-      # Vale with the Go toolchain it already has for its own source, and this
-      # repository has no Go in it to borrow.
-      - name: Install Vale
-        run: |
-          set -eu
-          url="https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz"
-          curl -fsSL "$url" | sudo tar -xz -C /usr/local/bin vale
-          vale --version
 
       - name: Vale
         # The same script the pre-push hook runs, so the two cannot check
