@@ -70,9 +70,9 @@ if there is one copy of each:
   leaves the pushed commit and your working tree disagreeing about what was
   reviewed.
 
-The first `bun run lint:mechanics` downloads ltex-ls-plus, which is about
-300 MB because it ships its own JVM. It caches outside the repository under
-`$XDG_CACHE_HOME`, so that is once per machine and a few seconds thereafter.
+`bun run lint:mechanics` checks grammar with the image
+`.github/ltex/Dockerfile` pins, so it needs Docker and nothing else. The first
+run pulls the image.
 `scripts/vale.sh` runs Vale from a
 [container image](https://github.com/alrayyes/vale) that carries both style
 packages, so nothing downloads Vale or its styles. `.github/vale/Dockerfile` is

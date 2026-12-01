@@ -17,6 +17,7 @@ on:
       - "**/*.md"
       - .vale.ini
       - .ltex.json
+      - .github/ltex/**
       - styles/**
       - .github/vale/**
       - scripts/vale.sh
@@ -28,6 +29,7 @@ on:
       - "**/*.md"
       - .vale.ini
       - .ltex.json
+      - .github/ltex/**
       - styles/**
       - .github/vale/**
       - scripts/vale.sh
@@ -43,8 +45,9 @@ concurrency:
   group: prose-${{ github.ref }}
   cancel-in-progress: true
 
-# ltex-ls-plus is pinned inside scripts/lint-mechanics.sh instead, so the hook
-# and this workflow cannot install different versions of it.
+# ltex-cli-plus is pinned in .github/ltex/Dockerfile and run by
+# scripts/lint-mechanics.sh, so the hook and this workflow cannot use different
+# versions of it.
 jobs:
   # Grammar, spelling, the phonetic article. These have a right answer, so this
   # one fails the build.
@@ -60,7 +63,7 @@ jobs:
       - name: Check the prose this repository owns
         # The same script the pre-push hook runs, so the two cannot disagree
         # about the version, the file list, or what counts as a failure. It
-        # fetches ltex-ls-plus itself and caches it outside the repository.
+        # runs the pinned ltex-cli-plus image under docker.
         run: ./scripts/lint-mechanics.sh
 
   style:
