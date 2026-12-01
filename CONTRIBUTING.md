@@ -4,7 +4,7 @@
 
 - **bun** `1.3.14`, pinned in `.bun-version`. It installs the dev dependencies
   and runs the hooks; there is no node in this repo any more.
-- **Docker**, to build the image and to run hadolint.
+- **Docker**, to build the image, to run hadolint and to run Vale.
 - **[gitleaks](https://github.com/gitleaks/gitleaks)**, on your `PATH`. It scans
   the staged changes on every commit and the whole history on every push, and CI
   scans the whole history again on every pull request.
@@ -72,8 +72,10 @@ if there is one copy of each:
 The first `bun run lint:mechanics` downloads ltex-ls-plus, which is about
 300 MB because it ships its own JVM. It caches outside the repository under
 `$XDG_CACHE_HOME`, so that is once per machine and a few seconds thereafter.
-Vale fetches its style packages into `styles/` on first run; both of those
-directories are gitignored.
+`scripts/vale.sh` runs Vale from a
+[container image](https://github.com/alrayyes/vale) that carries both style
+packages, so nothing downloads Vale or its styles. `.github/vale/Dockerfile` is
+the one place the image is pinned, and Dependabot bumps it there.
 
 CI adds one check the hooks cannot: it runs the built image and asserts that
 `bash`, `git`, `node`, `jq`, `gh`, `skopeo`, `tea` and `bun` all resolve and that

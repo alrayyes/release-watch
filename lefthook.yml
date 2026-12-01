@@ -8,11 +8,11 @@ commit-msg:
 # Never writes. A hook rewriting files under a push leaves the pushed commit and
 # the working tree disagreeing about what was reviewed.
 #
-# Vale and LTeX are here rather than in pre-commit: LTeX ships its own JVM and
-# is a ~300 MB download the first time, and Vale wants its style packages
-# fetched. After that a run over this repo's five documents is seconds, which is
-# cheap for something paid once a branch and far cheaper than finding a
-# misspelt product name from a red pipeline.
+# Vale and LTeX are here rather than in pre-commit: both read the whole tree,
+# and LTeX ships its own JVM and is a ~300 MB download the first time. After
+# that a run over this repo's five documents is seconds, which is cheap for
+# something paid once a branch and far cheaper than finding a misspelt product
+# name from a red pipeline.
 pre-push:
   parallel: true
   jobs:
