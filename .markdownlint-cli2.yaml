@@ -26,9 +26,9 @@ ignores:
   - "openspec/**"
 
 config:
-  # Rules markdownlint ships and maintains alongside Prettier itself, so
+  # Rules markdownlint ships and maintains alongside Biome itself, so
   # heading style, blanks around headings/lists, fence style, trailing
-  # spaces and the rest don't second-guess a layout decision Prettier
+  # spaces and the rest don't second-guess a layout decision Biome
   # already made. Re-enabling line-length below has to use the alias,
   # never a raw MD013: key - extends merges on the literal key, so a
   # stray MD013: block would sit beside the inherited line-length: false

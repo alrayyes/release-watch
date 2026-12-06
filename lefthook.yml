@@ -49,9 +49,9 @@ pre-push:
 # `stage_fixed` restages what it touched. `docker build` doesn't look at the
 # commit at all; it runs in pre-push and CI.
 #
-# Prettier runs before markdownlint, never after: Prettier decides the layout
-# and markdownlint judges what Prettier produced. The other order has
-# markdownlint fixing something Prettier is about to overwrite.
+# Biome runs before markdownlint, never after: Biome decides the layout
+# and markdownlint judges what Biome produced. The other order has
+# markdownlint fixing something Biome is about to overwrite.
 pre-commit:
   parallel: false
   jobs:

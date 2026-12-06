@@ -7,7 +7,17 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"includes": ["**", "!.claude", "!**/*.md"]
+		"includes": [
+			"**",
+			"!.claude",
+			"!node_modules",
+			"!.bun-cache",
+			"!bun.lock",
+			"!CHANGELOG.md",
+			"!CODE_OF_CONDUCT.md",
+			"!LICENSE",
+			"!openspec"
+		]
 	},
 	"formatter": {
 		"enabled": true,
@@ -30,6 +40,22 @@
 			"source": {
 				"organizeImports": "on"
 			}
+		}
+	},
+	"markdown": {
+		"parser": {
+			"frontmatter": true
+		},
+		"formatter": {
+			"enabled": true
+		},
+		"linter": {
+			"enabled": false
+		}
+	},
+	"yaml": {
+		"formatter": {
+			"enabled": true
 		}
 	}
 }

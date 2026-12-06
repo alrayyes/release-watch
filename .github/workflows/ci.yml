@@ -78,9 +78,9 @@ jobs:
   # enough to run on every push; grammar and style are heavier and live in
   # prose.yml.
   #
-  # Prettier runs before markdownlint, never after. Prettier decides the layout
-  # and markdownlint judges what Prettier produced; the other order has
-  # markdownlint fixing something Prettier is about to overwrite.
+  # Biome runs before markdownlint, never after. Biome decides the layout
+  # and markdownlint judges what Biome produced; the other order has
+  # markdownlint fixing something Biome is about to overwrite.
   markdown:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
