@@ -29,7 +29,7 @@ Run what the pipeline runs:
 ```sh
 bun run lint                # biome: JSON, and anything else it supports
 bun run lint:pkg            # sort-package-json: canonical key order
-bun run format:check        # prettier: Markdown and YAML layout
+bun run format:check        # biome: Markdown and YAML layout
 bun run lint:md             # markdownlint: structure, links, heading levels
 bun run lint:mechanics      # ltex: grammar and spelling, every document
 bun run lint:prose          # vale: house style
@@ -43,10 +43,10 @@ pinned dependencies, including ones the `Dependency advisories` ticket already
 tracks. It isn't a hook or a CI step, because CI's gate fails only on what a
 pull request adds.
 
-Prose is linted in tiers because they answer to different things. Layout is
-Prettier's, structure is markdownlint's, mechanics have a right answer, and
-style is advice. Mechanics fails the build; style reports and does not, because
-style advice that blocks a merge teaches people to skip the hooks.
+Prose is linted in tiers because they answer to different things. Layout belongs
+to Biome, structure to markdownlint, mechanics have a right answer, and style is
+advice. Mechanics fails the build; style reports and does not, because style
+advice that blocks a merge teaches people to skip the hooks.
 
 `bun run format`, `bun run lint:fix` and `bun run lint:pkg:fix` are the
 writing versions of `format:check`, `lint` and `lint:pkg`. They take file
@@ -57,7 +57,7 @@ if there is one copy of each:
 
 - **pre-commit** judges only what the commit contains: every job is handed the
   staged files, so a half-finished file elsewhere can't fail or be rewritten by
-  a commit. It formats them with biome and Prettier and restages what they
+  a commit. It formats them with Biome and restages what they
   touched, then runs gitleaks over the index, markdownlint, and hadolint on a
   staged `Dockerfile` (read from the index). It may write, and it never builds
   the image.
