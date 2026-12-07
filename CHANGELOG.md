@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.8](https://github.com/alrayyes/release-watch/compare/1.1.7...1.1.8) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** bump alpine from 3.24.4 to 3.25.0 ([#61](https://github.com/alrayyes/release-watch/issues/61)) ([0ee6e40](https://github.com/alrayyes/release-watch/commit/0ee6e40b72651aa1e329953282898128fa983d8c))
+
 ## [1.1.7](https://github.com/alrayyes/release-watch/compare/1.1.6...1.1.7) (2026-11-23)
 
 
