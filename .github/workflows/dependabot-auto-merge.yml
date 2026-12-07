@@ -1,25 +1,22 @@
 # Dependabot has no built-in `automerge: true` the way Renovate does. This is
-# that mechanism for a GitHub-primary repo: gate on the actor, wait for the
-# same checks every other pull request waits for, then arm auto-merge the
-# same way a human would from the UI.
+# that mechanism: arm auto-merge the same way a human would from the UI, and
+# let GitHub hold the merge until the required checks pass.
 #
-# pull_request_target, not pull_request: this step needs RELEASE_TOKEN (see
-# below), and GitHub never passes repository secrets — anything but the
-# default GITHUB_TOKEN — into a pull_request run opened by Dependabot, to
-# stop a malicious dependency update from exfiltrating them. Confirmed live
-# on PR #58, where GH_TOKEN came through empty and the merge step failed.
-# pull_request_target runs in the base repo's context instead, which does
-# get secrets, and it's safe here specifically because Dependabot's pull
-# requests come from a branch on this repo, never a fork — there's no
-# untrusted checkout for pull_request_target's usual risk to apply to, and
-# this workflow doesn't check out any code either way.
+# pull_request_target, so the job reads RELEASE_TOKEN from the Actions secret
+# store (see the step below for why it needs that token).
+#
+# pull_request_target hands this job secrets and a writable context, so two
+# rules hold: it never checks out or runs the pull request's code, and it only
+# acts on a pull request Dependabot opened from a branch in this repository.
+# The gate reads the pull request's author, never github.actor: the actor is
+# whoever caused the event, and `@dependabot recreate` on a fork's pull request
+# makes that Dependabot.
 name: dependabot-auto-merge
 
 on: pull_request_target
 
-permissions:
-  contents: write
-  pull-requests: write
+# The one step uses RELEASE_TOKEN, so the default token needs nothing.
+permissions: {}
 
 concurrency:
   group: dependabot-auto-merge-${{ github.event.pull_request.number }}
@@ -27,7 +24,7 @@ concurrency:
 
 jobs:
   auto-merge:
-    if: github.actor == 'dependabot[bot]'
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
