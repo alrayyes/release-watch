@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.10](https://github.com/alrayyes/release-watch/compare/1.1.9...1.1.10) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump oven/bun from 1.4.5-alpine to 1.5.0-alpine ([#77](https://github.com/alrayyes/release-watch/issues/77)) ([90d8def](https://github.com/alrayyes/release-watch/commit/90d8defb03981d39b15784535d616efb9a23f583))
+
 ## [1.1.9](https://github.com/alrayyes/release-watch/compare/1.1.8...1.1.9) (2026-12-21)
 
 
